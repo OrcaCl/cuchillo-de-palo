@@ -1,0 +1,158 @@
+/*
+ORCA Diseño - 
+Ultima actualización: 09-04-2026
+
+*/
+
+
+/* Clases Apoyo */
+.beta {
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7fc1e2+0,003359+71 */
+	background: #7fc1e2; /* Old browsers */
+	background: -moz-radial-gradient(center, ellipse cover,  #7fc1e2 0%, #003359 71%); /* FF3.6-15 */
+	background: -webkit-radial-gradient(center, ellipse cover,  #7fc1e2 0%,#003359 71%); /* Chrome10-25,Safari5.1-6 */
+	background: radial-gradient(ellipse at center,  #7fc1e2 0%,#003359 71%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7fc1e2', endColorstr='#003359',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+	overflow: hidden;
+}
+
+.uppercase {
+	text-transform: uppercase;
+}
+
+.t-centro {
+	text-align: center;
+}
+
+.orca-links {
+	text-decoration: none;
+}
+/***************************************************/
+html {
+	
+	/*Reset para dejar siempre establecido un pequeño margen que se come el scrollbar aunque no tenga activado uno.*/
+	scrollbar-gutter: stable;
+	scroll-behavior: smooth;
+}
+
+
+body {
+	background-color: #fff;
+	font-family: 'Muli', sans-serif;
+	font-size: 1em;
+	color: #fff;
+
+	/* Tamaño minimo de contenedor que esté en la dirección opuesta al flujo natural, como el footer del sitio.*/
+	min-block-size: 100svh;
+}
+
+.contenedor {
+	display: -ms-flexbox;
+	display: -webkit-flex;
+	display: flexbox;
+	display: box;
+	display: flex;
+	
+
+	-ms-flex-align: center;
+	-webkit-align-items: center;
+	-webkit-box-align: center;
+	-webkit-justify-content: center; 
+
+	-webkit-flex-direction: column;
+   flex-direction: column;
+
+	align-items: center;
+	justify-content: center;
+	
+	width: 50%;
+	height: 100vh;
+	margin: 0 auto;
+}
+.contenedor div.svg {
+	padding: 20px;
+	width: 350px !important;
+	height: auto;
+}
+
+.contenedor .svg .orca-logo {
+	width: 100%;
+	height: auto;
+}
+
+
+.contenedor h2 {
+	font-size: 1em;
+}
+
+.contenedor p {
+	font-size: 1em;
+}
+
+.contenedor ul a,
+.contenedor ul a:active,
+.contenedor ul a:visited {
+	color: #fff;
+	text-decoration: none;
+}
+
+.contenedor ul a:hover {
+	color: #7fc1e2;
+}
+
+.icon-badge-container {
+  position: relative;
+  display: inline-block;
+}
+
+.alarm-light {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 15px;
+  height: 15px;
+  background-color: #ff0000; /* Rojo vibrante */
+  border-radius: 50%;
+  border: 2px solid #fff; /* Para que resalte sobre el icono si es oscuro */
+  
+  /* Efecto de pulso opcional para que llame más la atención */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+  70% { transform: scale(1.2); box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+.icon-link {
+  position: relative;
+}
+
+/* El cuadro del tooltip */
+.icon-link:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%; /* Aparece arriba del icono */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* La flechita del tooltip */
+.icon-link:hover::before {
+  content: "";
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #333;
+  z-index: 10;
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Canal No Encontrado</title>
+    <style>
+        /* 1. Fondo del home (Ajusta la URL si es necesario) */
+        body {
+            margin: 0;
+            padding: 0;
+            background-size: cover;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .beta {
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7fc1e2+0,003359+71 */
+	background: #7fc1e2; /* Old browsers */
+	background: -moz-radial-gradient(center, ellipse cover,  #7fc1e2 0%, #003359 71%); /* FF3.6-15 */
+	background: -webkit-radial-gradient(center, ellipse cover,  #7fc1e2 0%,#003359 71%); /* Chrome10-25,Safari5.1-6 */
+	background: radial-gradient(ellipse at center,  #7fc1e2 0%,#003359 71%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7fc1e2', endColorstr='#003359',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+	overflow: hidden;
+}
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 2. La TV de Caja (2D) */
+        .tv-container {
+            position: relative;
+            width: 400px;
+            height: 250px;
+            background-color: #333; /* Color de la carcasa */
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 20px 0 #222, 0 30px 50px rgba(0,0,0,0.5);
+            border: 4px solid #444;
+        }
+
+        /* Pantalla de la TV */
+        .screen {
+            width: 100%;
+            height: 85%;
+            background-color: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 5px solid #111;
+        }
+
+        /* El Video */
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8; /* Efecto retro */
+        }
+
+        /* Controles de la TV (Botones) */
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 10px;
+            gap: 10px;
+        }
+
+        .knob {
+            width: 20px;
+            height: 20px;
+            background-color: #555;
+            border-radius: 50%;
+            border: 2px solid #222;
+        }
+
+        /* 3. El Estante / Mesa */
+        .table {
+            width: 500px;
+            height: 15px;
+            background-color: #4a3018; /* Madera */
+            margin-top: -5px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        /* 4. Verificador de Internet Retro */
+        #status-box {
+            margin-top: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .online { background-color: #0f0; box-shadow: 0 0 10px #0f0; }
+        .offline { background-color: #f00; box-shadow: 0 0 10px #f00; animation: pulse 0.5s infinite; }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        a { color: #00d4ff; text-decoration: none; font-weight: bold; margin-top: 20px; }
+        a:hover { text-decoration: underline; }
+
+    div.svg {
+        width: 150px !important;
+        height: auto;
+    }
+
+    .svg .orca-logo {
+	      width: 100%;
+	      height: auto;
+    }
+
+    </style>
+</head>
+<body class="beta">
+    <div class="svg">			
+		    		<object type="image/svg+xml" data="orca_web_t_xlink_directo.svg" class="orca-logo">
+				    	Fallback
+					  <img class="orca-logo" src="orca_web_t.png" alt="ORCA Diseño 2024">
+				    </object>		
+		</div> 
+    <h1>Error 404: Este canal no existe</h1>
+
+    <div class="tv-container">
+        <div class="screen">
+            <video autoplay loop muted playsinline>
+                <source src="https://i.gifer.com/O2s2.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="controls">
+            <div class="knob"></div>
+            <div class="knob"></div>
+        </div>
+    </div>
+    <div class="table"></div>
+
+    <div id="status-box">
+        <div id="led" class="led"></div>
+        <span id="msg">Sintonizando...</span>
+    </div>
+
+    <a href="/">[ VOLVER A LA PROGRAMACIÓN HABITUAL ]</a>
+
+    <script>
+        function checkNet() {
+            const msg = document.getElementById('msg');
+            const led = document.getElementById('led');
+            if (navigator.onLine) {
+                msg.innerText = "SEÑAL DE INTERNET: ESTABLE";
+                led.className = "led online";
+            } else {
+                msg.innerText = "SEÑAL PERDIDA: REVISA TU CONEXIÓN";
+                led.className = "led offline";
+            }
+        }
+        window.addEventListener('online', checkNet);
+        window.addEventListener('offline', checkNet);
+        checkNet();
+    </script>
+
+</body>
+</html>
+
