@@ -1,3 +1,5 @@
 nubes/
 fotografia/
 pdf/
+.env
+node_modules/
