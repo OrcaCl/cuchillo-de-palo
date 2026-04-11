@@ -13,7 +13,7 @@ Ultima actualización: 09-04-2026
 	background: -webkit-radial-gradient(center, ellipse cover,  #7fc1e2 0%,#003359 71%); /* Chrome10-25,Safari5.1-6 */
 	background: radial-gradient(ellipse at center,  #7fc1e2 0%,#003359 71%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
 	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7fc1e2', endColorstr='#003359',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
-	overflow: hidden;
+	/* overflow: hidden; */
 }
 
 .uppercase {
@@ -100,59 +100,68 @@ body {
 	color: #7fc1e2;
 }
 
-.icon-badge-container {
-  position: relative;
-  display: inline-block;
+
+/* Estilo para la lista de iconos */
+.lista-iconos {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 25px; /* Espacio entre iconos */
+    margin-top: 20px;
 }
 
-.alarm-light {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 15px;
-  height: 15px;
-  background-color: #ff0000; /* Rojo vibrante */
-  border-radius: 50%;
-  border: 2px solid #fff; /* Para que resalte sobre el icono si es oscuro */
-  
-  /* Efecto de pulso opcional para que llame más la atención */
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
-  70% { transform: scale(1.2); box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
-}
-
+/* Mejora de los Tooltips para que no se activen por accidente */
 .icon-link {
-  position: relative;
+    position: relative;
+    display: flex;
 }
 
-/* El cuadro del tooltip */
+.icon-link::after, .icon-link::before {
+    /* display: none; Ocultos por defecto */
+    pointer-events: none; /* Evita que el mouse interactúe con el tooltip */
+}
+
+.icon-link::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%; 
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+
+}
+
 .icon-link:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 125%; /* Aparece arriba del icono */
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #333;
-  color: #fff;
-  padding: 5px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-  white-space: nowrap;
-  z-index: 10;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+	z-index: 9999;
 }
 
-/* La flechita del tooltip */
-.icon-link:hover::before {
-  content: "";
-  position: absolute;
-  bottom: 110%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 6px solid transparent;
-  border-top-color: #333;
-  z-index: 10;
+/* Ajuste de la alarma para que sea un círculo perfecto */
+.alarm-light {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background-color: #ff4d4d; /* Un rojo más "alerta" */
+    border-radius: 50%;
+    border: 2px solid #e5eaec; /* Color del fondo para que "flote" */
+    box-shadow: 0 0 5px rgba(255, 77, 77, 0.8);
+    animation: pulse 2s infinite;
+}
+
+/* Animación de pulso mejorada */
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
 }
