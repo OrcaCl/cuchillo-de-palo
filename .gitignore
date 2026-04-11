@@ -1,5 +1,26 @@
-nubes/
-fotografia/
-pdf/
-.env
+# Archivos Personales con repo propias y otros archivos planos que no van a Github
+nubes/*
+fotografia/*
+pdf/*
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+.cache/
+
+# Si por casualidad usas carpetas de entorno de Python o Node en el futuro
 node_modules/
+venv/
+.env
+
+# Archivos de respaldo de editores
+*.bak
+*.swp
+
+#Archivos que SI deben estar presentes
+!fotografia/.gitkeep
+!pdf/.gitkeep
+!nubes/.gitkeep
